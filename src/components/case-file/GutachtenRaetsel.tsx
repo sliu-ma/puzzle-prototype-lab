@@ -148,7 +148,7 @@ const gutachten: Gutachten[] = [
         chunks: [
           D("c3", "Die Anlage wird auf einer Fläche gebaut, die schon versiegelt ist. Für den Bau muss also kein Wald gerodet werden."),
           D("c4", "Ein Batteriespeicher mit 12 Megawattstunden (MWh) speichert Strom. So gibt es auch dann Strom, wenn keine Sonne scheint."),
-          E("f5", "Batteriespeicher halten etwa 8 Jahre."),
+          E("f5", "Batteriespeicher halten etwa 5 Jahre."),
         ],
       },
     ],
@@ -167,7 +167,7 @@ const gutachten: Gutachten[] = [
     fakten: [
       { groesse: "Volllaststunden PV (Schweizer Mittelland)", wert: "≈ 900–1'100 h/Jahr" },
       { groesse: "CO₂ Photovoltaik (Betrieb)", wert: "0 g/kWh" },
-      { groesse: "Batteriespeicher (Li-Ion)", wert: "≈ 15–25 Jahre \nLebensdauer" },
+      { groesse: "Batteriespeicher (Li-Ion)", wert: "≈ 10–20 Jahre\nLebensdauer" },
       { groesse: "Erneuerbar?", wert: "JA, Sonnenenergie" },
     ],
   },
