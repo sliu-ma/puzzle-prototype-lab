@@ -21,6 +21,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           key: string
@@ -43,6 +44,7 @@ export type Database = {
           round_id: string
           team_id: string | null
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -76,40 +78,41 @@ export type Database = {
       }
       rounds: {
         Row: {
-          branches: Json
+          branches: NonNullable<Json>
           budget_min: number
           code: string
           created_at: string
           id: string
           path_count: number
           started_at: string | null
-          station_descriptions: Json
+          station_descriptions: NonNullable<Json>
           status: string
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          branches?: Json
+          branches?: NonNullable<Json>
           budget_min?: number
           code: string
           created_at?: string
           id?: string
           path_count?: number
           started_at?: string | null
-          station_descriptions?: Json
+          station_descriptions?: NonNullable<Json>
           status?: string
           title?: string
           updated_at?: string
         }
         Update: {
-          branches?: Json
+          branches?: NonNullable<Json>
           budget_min?: number
           code?: string
           created_at?: string
           id?: string
           path_count?: number
           started_at?: string | null
-          station_descriptions?: Json
+          station_descriptions?: NonNullable<Json>
           status?: string
           title?: string
           updated_at?: string
@@ -121,15 +124,16 @@ export type Database = {
           created_at: string
           event_id: string
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           team_id: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_id: string
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           team_id: string
           type: string
         }
@@ -137,7 +141,7 @@ export type Database = {
           created_at?: string
           event_id?: string
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           team_id?: string
           type?: string
         }
@@ -159,6 +163,7 @@ export type Database = {
           fails: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           blocked_until?: string | null
           bucket: string
@@ -180,18 +185,19 @@ export type Database = {
           created_at: string
           finished_at: string | null
           id: string
-          members: Json
+          members: NonNullable<Json>
           name: string
           round_id: string
           token_hash: string
           updated_at: string
           variant: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           finished_at?: string | null
           id?: string
-          members?: Json
+          members?: NonNullable<Json>
           name: string
           round_id: string
           token_hash: string
@@ -202,7 +208,7 @@ export type Database = {
           created_at?: string
           finished_at?: string | null
           id?: string
-          members?: Json
+          members?: NonNullable<Json>
           name?: string
           round_id?: string
           token_hash?: string
