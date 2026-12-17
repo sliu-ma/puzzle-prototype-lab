@@ -100,10 +100,23 @@ export async function loginBucket(): Promise<string> {
   }
 }
 
+/**
+ * Nachweis, dass der Aufruf vom Server der App kommt: Die Datenbank nimmt
+ * Abfragen und Meldungen der Anmeldebremse nur mit diesem Wert an. So kann
+ * niemand von aussen fremde Sperren einsehen oder auslösen.
+ */
+function serverProof(): string | null {
+  const secret = process.env["ADMIN_PASSWORT"];
+  return secret ? hashPassword(secret) : null;
+}
+
 /** Wirft einen verständlichen Fehler, solange der Zugang gesperrt ist. */
 export async function assertLoginAllowed(bucket: string) {
+  const proof = serverProof();
+  if (!proof) return;
   const { data, error } = await roundsDb().rpc("teacher_login_gate", {
     p_bucket: bucket,
+    p_server_hash: proof,
   });
   if (error) return; // Bremse darf den Betrieb nie blockieren
   const seconds = Number(data) || 0;
@@ -117,7 +130,13 @@ export async function assertLoginAllowed(bucket: string) {
 /** Merkt sich Erfolg oder Fehlversuch der Passwortprüfung. */
 export async function noteLoginResult(bucket: string, ok: boolean) {
   try {
-    await roundsDb().rpc("teacher_login_result", { p_bucket: bucket, p_ok: ok });
+    const proof = serverProof();
+    if (!proof) return;
+    await roundsDb().rpc("teacher_login_result", {
+      p_bucket: bucket,
+      p_ok: ok,
+      p_server_hash: proof,
+    });
   } catch {
     /* ignore */
   }

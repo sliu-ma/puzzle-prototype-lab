@@ -242,23 +242,68 @@ export function resumeSync() {
     const events = m.readScoreEvents();
     if (events.length > 0) syncScoreEvents(events);
   });
+  // Ein Abschluss, der im Funkloch hängen blieb, wird hier nachgeholt.
+  try {
+    if (localStorage.getItem(KEY_FINISH_PENDING) === "1") void finishWhenSynced();
+  } catch {
+    /* ignore */
+  }
 }
 
-export function markRoundFinished() {
-  const session = getRoundSession();
-  if (!session) return;
-  // Erst den vollständigen Stand melden, dann das Team abschliessen.
-  void import("./score-events").then((m) => {
-    const events = m.readScoreEvents();
-    if (events.length > 0) {
-      queued = events;
-      attempt = 0;
-      setPending(events.length);
+const KEY_FINISH_PENDING = "maya-finish-pending";
+let finishing = false;
+
+/**
+ * Erst den vollständigen Stand melden, dann das Team abschliessen. Der Server
+ * schliesst ein Team nur ab, wenn er alle gelösten Etappen kennt; deshalb
+ * wird der Abschluss erst nach der Übertragung gemeldet und bei Bedarf
+ * wiederholt (auch beim nächsten Öffnen der App).
+ */
+async function finishWhenSynced() {
+  if (finishing) return;
+  finishing = true;
+  try {
+    for (let i = 0; i < FINISH_DELAYS.length; i++) {
+      const session = getRoundSession();
+      if (!session) return;
+      try {
+        const m = await import("./score-events");
+        const events = m.readScoreEvents().slice(-MAX_PUSH_EVENTS);
+        if (events.length > 0) {
+          await pushScoreEvents({
+            data: { teamId: session.teamId, token: session.token, events },
+          });
+        }
+        const res = await finishTeam({
+          data: { teamId: session.teamId, token: session.token },
+        });
+        if (res.ok) {
+          try {
+            localStorage.removeItem(KEY_FINISH_PENDING);
+          } catch {
+            /* ignore */
+          }
+          return;
+        }
+      } catch {
+        /* offline oder Serverfehler: später nochmals */
+      }
+      await new Promise((r) => window.setTimeout(r, FINISH_DELAYS[i]));
     }
-    flushNow();
-  });
-  void finishTeam({ data: { teamId: session.teamId, token: session.token } }).catch(
-    () => undefined,
-  );
+  } finally {
+    finishing = false;
+  }
+}
+
+const FINISH_DELAYS = [2000, 5000, 15000, 30000, 60000];
+
+export function markRoundFinished() {
+  if (!getRoundSession()) return;
+  try {
+    localStorage.setItem(KEY_FINISH_PENDING, "1");
+  } catch {
+    /* ignore */
+  }
+  void finishWhenSynced();
 }
 

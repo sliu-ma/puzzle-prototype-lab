@@ -125,7 +125,9 @@ export function Leaderboard({
   const load = () => {
     if (!session) return;
     setLoading(true);
-    getRoundLeaderboard({ data: { code: session.code } })
+    getRoundLeaderboard({
+      data: { code: session.code, teamId: session.teamId, token: session.token },
+    })
       .then((res) => {
         if (res.found) setRemote(res.rows);
       })

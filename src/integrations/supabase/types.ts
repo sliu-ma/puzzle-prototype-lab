@@ -258,7 +258,10 @@ export type Database = {
           variant: string
         }[]
       }
-      round_leaderboard_data: { Args: { p_code: string }; Returns: Json }
+      round_leaderboard_data: {
+        Args: { p_code: string; p_team_id: string; p_token_hash: string }
+        Returns: Json
+      }
       round_lookup: {
         Args: { p_code: string }
         Returns: {
@@ -332,9 +335,12 @@ export type Database = {
           title: string
         }[]
       }
-      teacher_login_gate: { Args: { p_bucket: string }; Returns: number }
+      teacher_login_gate: {
+        Args: { p_bucket: string; p_server_hash: string }
+        Returns: number
+      }
       teacher_login_result: {
-        Args: { p_bucket: string; p_ok: boolean }
+        Args: { p_bucket: string; p_ok: boolean; p_server_hash: string }
         Returns: undefined
       }
       teacher_round_report: {

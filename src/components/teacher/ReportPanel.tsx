@@ -15,6 +15,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { BADGES } from "@/lib/badges";
+import { csvCell } from "@/lib/csv";
 
 /**
  * Kleines „i" – tippen öffnet eine kurze Erklärung als Popover. Ersetzt die
@@ -339,9 +340,7 @@ function BadgeTile({
 }
 
 function csvDownload(name: string, rows: (string | number)[][]) {
-  const csv = rows
-    .map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(";"))
-    .join("\n");
+  const csv = rows.map((r) => r.map(csvCell).join(";")).join("\n");
   const url = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv" }));
   const a = document.createElement("a");
   a.href = url;

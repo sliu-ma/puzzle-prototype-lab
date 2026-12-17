@@ -92,7 +92,9 @@ export function StageScoreRecap({ stage }: { stage: number }) {
   useEffect(() => {
     if (!visible || !session) return;
     let cancelled = false;
-    getRoundLeaderboard({ data: { code: session.code } })
+    getRoundLeaderboard({
+      data: { code: session.code, teamId: session.teamId, token: session.token },
+    })
       .then((res) => {
         if (!cancelled && res.found) setRemote(res.rows);
       })

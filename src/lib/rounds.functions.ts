@@ -141,22 +141,33 @@ export const finishTeam = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => {
     const { roundsDb, hashToken } = await import("./rounds.server");
-    const { error } = await roundsDb().rpc("round_finish", {
+    const { data: done, error } = await roundsDb().rpc("round_finish", {
       p_team_id: data.teamId,
       p_token_hash: hashToken(data.token),
     });
     if (error) throw new Error(error.message);
-    return { ok: true as const };
+    // false: Der Server kennt noch nicht alle gelösten Etappen.
+    return { ok: done === true };
   });
 
-/** Öffentliche Rangliste einer Runde (nur Teamname und Punkte). */
+/** Rangliste einer Runde (nur Teamname und Punkte), nur für Gruppen dieser Runde. */
 export const getRoundLeaderboard = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ code: z.string().min(1).max(20) }).parse(d))
+  .inputValidator((d) =>
+    z
+      .object({
+        code: z.string().min(1).max(20),
+        teamId: z.string().uuid(),
+        token: z.string().min(10).max(200),
+      })
+      .parse(d),
+  )
   .handler(async ({ data }) => {
-    const { roundsDb, buildLeaderboard } = await import("./rounds.server");
+    const { roundsDb, buildLeaderboard, hashToken } = await import("./rounds.server");
 
     const { data: raw, error } = await roundsDb().rpc("round_leaderboard_data", {
       p_code: data.code,
+      p_team_id: data.teamId,
+      p_token_hash: hashToken(data.token),
     });
     if (error) throw new Error(error.message);
     const payload = (raw ?? {}) as {
