@@ -34,11 +34,11 @@ import { ReportPanel } from "@/components/teacher/ReportPanel";
 import { helpId, useHelpDone } from "@/lib/teacher-help-done";
 import { MessageRooms } from "@/components/teacher/MessageRooms";
 
-import type { RoundItem } from "./lehrer.index";
+import type { RoundItem } from "./lehrperson.index";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/lehrer/$code")({
+export const Route = createFileRoute("/lehrperson/$code")({
   ssr: false,
   head: () => ({
     meta: [
@@ -180,7 +180,7 @@ function RoundPage() {
     return (
       <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-10">
         <Link
-          to="/lehrer"
+          to="/lehrperson"
           className="font-mono-typed flex items-center gap-1 text-[10px] uppercase tracking-wider text-muted-foreground"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
@@ -240,7 +240,7 @@ function RoundPage() {
       <div className="sticky top-0 z-30 -mx-4 border-b border-border bg-paper/95 px-4 pb-2 pt-3 backdrop-blur">
         <div className="flex items-center justify-between gap-3">
           <Link
-            to="/lehrer"
+            to="/lehrperson"
             className="font-mono-typed flex items-center gap-1 text-[10px] uppercase tracking-wider text-muted-foreground"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
@@ -250,7 +250,7 @@ function RoundPage() {
             type="button"
             onClick={() => {
               clearTeacherPassword();
-              void navigate({ to: "/lehrer" });
+              void navigate({ to: "/lehrperson" });
             }}
             className="flex min-h-[36px] items-center gap-1.5 rounded-sm border border-border px-2.5 font-mono-typed text-[10px] uppercase tracking-wider text-muted-foreground hover:border-stamp hover:text-foreground"
           >
@@ -471,7 +471,7 @@ function RoundPage() {
                 setBusy(true);
                 try {
                   await teacherDeleteRound({ data: { password, code: round.code } });
-                  void navigate({ to: "/lehrer" });
+                  void navigate({ to: "/lehrperson" });
                 } catch (err) {
                   setError(err instanceof Error ? err.message : "Löschen fehlgeschlagen.");
                   setBusy(false);

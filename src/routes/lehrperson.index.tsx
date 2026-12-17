@@ -16,7 +16,7 @@ import {
 } from "@/lib/variants";
 
 
-export const Route = createFileRoute("/lehrer/")({
+export const Route = createFileRoute("/lehrperson/")({
   ssr: false,
   head: () => ({
     meta: [
@@ -114,7 +114,7 @@ function TeacherPage() {
       setError(null);
       const code = (res as unknown as { code?: string })?.code;
       if (code) {
-        void navigate({ to: "/lehrer/$code", params: { code } });
+        void navigate({ to: "/lehrperson/$code", params: { code } });
         return;
       }
       await loadRounds(password);
@@ -252,7 +252,7 @@ function TeacherPage() {
         {rounds.map((r) => (
           <li key={r.code}>
             <Link
-              to="/lehrer/$code"
+              to="/lehrperson/$code"
               params={{ code: r.code }}
               className="flex min-h-[64px] items-center gap-3 rounded-sm border border-border bg-card px-3 py-3 hover:border-stamp"
             >

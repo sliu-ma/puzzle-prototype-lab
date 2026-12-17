@@ -29,6 +29,10 @@ export const Route = createFileRoute("/etappe-2")({
         content:
           "Etappe 2: Im alten Dorfladen wartet ein gepackter Einkaufskorb. Zwei Produkte stimmen nicht, finde sie und tausche sie aus. – Majas Mission ist ein mobiler Bildungs Escape Game zum Thema Nachhaltigkeit: Schulklassen lösen reale Rätsel zu Mobilität, Konsum, Energie & mehr",
       },
+      { property: "og:title", content: "Etappe 2, Dorfladen Berger | Majas Mission - Escape Game zu Nachhaltigkeit" },
+      { property: "og:description", content: "Etappe 2: Im alten Dorfladen wartet ein gepackter Einkaufskorb. Zwei Produkte stimmen nicht, finde sie und tausche sie aus. – Majas Mission ist ein mobiler Bildungs Escape Game zum Thema Nachhaltigkeit: Schulklassen lösen reale Rätsel zu Mobilität, Konsum, Energie & mehr" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AkteGated,

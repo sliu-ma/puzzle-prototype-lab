@@ -31,6 +31,10 @@ export const Route = createFileRoute("/etappe-1")({
         content:
           "Etappe 1: An der Bushaltestelle liegt Jakobs altes Reiseticket. Welchen Weg hat er wirklich gewählt? – Majas Mission ist ein mobiler Bildungs Escape Game zum Thema Nachhaltigkeit: Schulklassen lösen reale Rätsel zu Mobilität, Konsum, Energie & mehr",
       },
+      { property: "og:title", content: "Etappe 1, Bushaltestelle Widnau | Majas Mission - Escape Game zu Nachhaltigkeit" },
+      { property: "og:description", content: "Etappe 1: An der Bushaltestelle liegt Jakobs altes Reiseticket. Welchen Weg hat er wirklich gewählt? – Majas Mission ist ein mobiler Bildungs Escape Game zum Thema Nachhaltigkeit: Schulklassen lösen reale Rätsel zu Mobilität, Konsum, Energie & mehr" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AkteGated,

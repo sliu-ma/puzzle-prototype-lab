@@ -33,6 +33,10 @@ export const Route = createFileRoute("/finale")({
         content:
           "Das Hearing: Überzeuge den Gemeinderat mit Fakten aus allen fünf Etappen. – Majas Mission ist ein mobiler Bildungs Escape Game zum Thema Nachhaltigkeit: Schulklassen lösen reale Rätsel zu Mobilität, Konsum, Energie & mehr",
       },
+      { property: "og:title", content: "Finale: Hearing im Gemeindesaal | Majas Mission - Escape Game zu Nachhaltigkeit" },
+      { property: "og:description", content: "Das Hearing: Überzeuge den Gemeinderat mit Fakten aus allen fünf Etappen. – Majas Mission ist ein mobiler Bildungs Escape Game zum Thema Nachhaltigkeit: Schulklassen lösen reale Rätsel zu Mobilität, Konsum, Energie & mehr" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: FinaleGated,

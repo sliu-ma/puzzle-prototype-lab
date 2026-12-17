@@ -19,8 +19,8 @@ import { Route as Etappe4RouteImport } from './routes/etappe-4'
 import { Route as Etappe5RouteImport } from './routes/etappe-5'
 import { Route as FinaleRouteImport } from './routes/finale'
 import { Route as LobbyRouteImport } from './routes/lobby'
-import { Route as LehrerIndexRouteImport } from './routes/lehrer.index'
-import { Route as LehrerCodeRouteImport } from './routes/lehrer.$code'
+import { Route as LehrpersonIndexRouteImport } from './routes/lehrperson.index'
+import { Route as LehrpersonCodeRouteImport } from './routes/lehrperson.$code'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -72,14 +72,14 @@ const LobbyRoute = LobbyRouteImport.update({
   path: '/lobby',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LehrerIndexRoute = LehrerIndexRouteImport.update({
-  id: '/lehrer/',
-  path: '/lehrer/',
+const LehrpersonIndexRoute = LehrpersonIndexRouteImport.update({
+  id: '/lehrperson/',
+  path: '/lehrperson/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LehrerCodeRoute = LehrerCodeRouteImport.update({
-  id: '/lehrer/$code',
-  path: '/lehrer/$code',
+const LehrpersonCodeRoute = LehrpersonCodeRouteImport.update({
+  id: '/lehrperson/$code',
+  path: '/lehrperson/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -94,8 +94,8 @@ export interface FileRoutesByFullPath {
   '/etappe-5': typeof Etappe5Route
   '/finale': typeof FinaleRoute
   '/lobby': typeof LobbyRoute
-  '/lehrer/$code': typeof LehrerCodeRoute
-  '/lehrer/': typeof LehrerIndexRoute
+  '/lehrperson/$code': typeof LehrpersonCodeRoute
+  '/lehrperson/': typeof LehrpersonIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -108,8 +108,8 @@ export interface FileRoutesByTo {
   '/etappe-5': typeof Etappe5Route
   '/finale': typeof FinaleRoute
   '/lobby': typeof LobbyRoute
-  '/lehrer/$code': typeof LehrerCodeRoute
-  '/lehrer': typeof LehrerIndexRoute
+  '/lehrperson/$code': typeof LehrpersonCodeRoute
+  '/lehrperson': typeof LehrpersonIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -123,8 +123,8 @@ export interface FileRoutesById {
   '/etappe-5': typeof Etappe5Route
   '/finale': typeof FinaleRoute
   '/lobby': typeof LobbyRoute
-  '/lehrer/$code': typeof LehrerCodeRoute
-  '/lehrer/': typeof LehrerIndexRoute
+  '/lehrperson/$code': typeof LehrpersonCodeRoute
+  '/lehrperson/': typeof LehrpersonIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -139,8 +139,8 @@ export interface FileRouteTypes {
     | '/etappe-5'
     | '/finale'
     | '/lobby'
-    | '/lehrer/$code'
-    | '/lehrer/'
+    | '/lehrperson/$code'
+    | '/lehrperson/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -153,8 +153,8 @@ export interface FileRouteTypes {
     | '/etappe-5'
     | '/finale'
     | '/lobby'
-    | '/lehrer/$code'
-    | '/lehrer'
+    | '/lehrperson/$code'
+    | '/lehrperson'
   id:
     | '__root__'
     | '/'
@@ -167,8 +167,8 @@ export interface FileRouteTypes {
     | '/etappe-5'
     | '/finale'
     | '/lobby'
-    | '/lehrer/$code'
-    | '/lehrer/'
+    | '/lehrperson/$code'
+    | '/lehrperson/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -182,8 +182,8 @@ export interface RootRouteChildren {
   Etappe5Route: typeof Etappe5Route
   FinaleRoute: typeof FinaleRoute
   LobbyRoute: typeof LobbyRoute
-  LehrerCodeRoute: typeof LehrerCodeRoute
-  LehrerIndexRoute: typeof LehrerIndexRoute
+  LehrpersonCodeRoute: typeof LehrpersonCodeRoute
+  LehrpersonIndexRoute: typeof LehrpersonIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -258,18 +258,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LobbyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lehrer/': {
-      id: '/lehrer/'
-      path: '/lehrer'
-      fullPath: '/lehrer/'
-      preLoaderRoute: typeof LehrerIndexRouteImport
+    '/lehrperson/': {
+      id: '/lehrperson/'
+      path: '/lehrperson'
+      fullPath: '/lehrperson/'
+      preLoaderRoute: typeof LehrpersonIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lehrer/$code': {
-      id: '/lehrer/$code'
-      path: '/lehrer/$code'
-      fullPath: '/lehrer/$code'
-      preLoaderRoute: typeof LehrerCodeRouteImport
+    '/lehrperson/$code': {
+      id: '/lehrperson/$code'
+      path: '/lehrperson/$code'
+      fullPath: '/lehrperson/$code'
+      preLoaderRoute: typeof LehrpersonCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -286,8 +286,8 @@ const rootRouteChildren: RootRouteChildren = {
   Etappe5Route: Etappe5Route,
   FinaleRoute: FinaleRoute,
   LobbyRoute: LobbyRoute,
-  LehrerCodeRoute: LehrerCodeRoute,
-  LehrerIndexRoute: LehrerIndexRoute,
+  LehrpersonCodeRoute: LehrpersonCodeRoute,
+  LehrpersonIndexRoute: LehrpersonIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -26,6 +26,10 @@ export const Route = createFileRoute("/etappe-5")({
         content:
           "Etappe 5: Marlene Vogt vom Umweltamt zeigt dir drei Gutachten. Finde die fünf falschen Aussagen, bevor im Gemeindesaal abgestimmt wird. – Majas Mission ist ein mobiler Bildungs Escape Game zum Thema Nachhaltigkeit: Schulklassen lösen reale Rätsel zu Mobilität, Konsum, Energie & mehr",
       },
+      { property: "og:title", content: "Etappe 5, Altes Wasserkraftwerk | Majas Mission - Escape Game zu Nachhaltigkeit" },
+      { property: "og:description", content: "Etappe 5: Marlene Vogt vom Umweltamt zeigt dir drei Gutachten. Finde die fünf falschen Aussagen, bevor im Gemeindesaal abgestimmt wird. – Majas Mission ist ein mobiler Bildungs Escape Game zum Thema Nachhaltigkeit: Schulklassen lösen reale Rätsel zu Mobilität, Konsum, Energie & mehr" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AkteGated,

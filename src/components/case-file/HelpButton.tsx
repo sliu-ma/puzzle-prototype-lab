@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 import { IconStamp } from "./IconStamp";
 
 /** Seiten der Lehrperson bzw. Wartezimmer brauchen den Knopf nicht. */
-const HIDDEN = ["/lehrer", "/lobby", "/abschluss"];
+const HIDDEN = ["/lehrperson", "/lobby", "/abschluss"];
 
 /**
  * Hilferuf einer Gruppe an die betreuende Lehrperson. Erscheint erst, wenn

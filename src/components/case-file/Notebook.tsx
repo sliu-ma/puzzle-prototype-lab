@@ -13,7 +13,7 @@ import { hasSeenBriefing } from "@/lib/progress";
 
 const HINT_KEY = "maya-notebook-hint";
 
-const HIDDEN = ["/lehrer", "/anleitung"];
+const HIDDEN = ["/lehrperson", "/anleitung"];
 const ROT = [-1.6, 1.2, -0.8];
 const TAPES = ["top-left", "top-right", "top"] as const;
 
