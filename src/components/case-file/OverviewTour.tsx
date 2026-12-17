@@ -33,5 +33,5 @@ export function OverviewTour() {
     setSteps(null);
   };
 
-  return <MarketTutorial open={!!steps} steps={steps ?? []} onClose={close} />;
+  return <MarketTutorial open={!!steps} steps={steps ?? []} onClose={close} allowSkip />;
 }

@@ -13,6 +13,7 @@ interface Props {
   open: boolean;
   steps: TutorialStep[];
   onClose: () => void;
+  allowSkip?: boolean;
 }
 
 interface Rect {
@@ -22,7 +23,7 @@ interface Rect {
   height: number;
 }
 
-export function MarketTutorial({ open, steps, onClose }: Props) {
+export function MarketTutorial({ open, steps, onClose, allowSkip = false }: Props) {
   const [index, setIndex] = useState(0);
   const [rect, setRect] = useState<Rect | null>(null);
   const [vh, setVh] = useState(0);
@@ -198,6 +199,15 @@ export function MarketTutorial({ open, steps, onClose }: Props) {
             {isLast ? "Los geht's" : "Weiter"}
           </button>
         </div>
+        {allowSkip && (
+          <button
+            type="button"
+            onClick={onClose}
+            className="mt-2 min-h-11 w-full font-serif text-sm text-muted-foreground underline underline-offset-4 hover:text-ink"
+          >
+            Überspringen
+          </button>
+        )}
       </div>
     </div>
   );
